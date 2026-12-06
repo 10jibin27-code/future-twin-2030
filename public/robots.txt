@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://future.trendtopichub.com/sitemap.xml

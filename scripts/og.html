@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      @font-face {
+        font-family: "Pretendard";
+        font-weight: 400;
+        src: url("/fonts/Pretendard-Regular.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Pretendard";
+        font-weight: 700;
+        src: url("/fonts/Pretendard-Bold.woff2") format("woff2");
+      }
+      @font-face {
+        font-family: "Pretendard";
+        font-weight: 900;
+        src: url("/fonts/Pretendard-Black.woff2") format("woff2");
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        font-family: "Pretendard", sans-serif;
+        background: #07080f;
+        color: #f3f5ff;
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 48px;
+        padding: 0 72px;
+      }
+      .glow {
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(80px);
+      }
+      .g1 {
+        width: 620px;
+        height: 420px;
+        background: rgba(110, 243, 255, 0.25);
+        left: -180px;
+        top: -140px;
+      }
+      .g2 {
+        width: 620px;
+        height: 420px;
+        background: rgba(157, 139, 255, 0.28);
+        right: -160px;
+        bottom: -160px;
+      }
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+        background-size: 74px 74px;
+      }
+      .left {
+        position: relative;
+        width: 660px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 19px;
+        font-weight: 900;
+        color: rgba(243, 245, 255, 0.8);
+        letter-spacing: 0.02em;
+      }
+      .brand span.logo {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+      }
+      h1 {
+        margin-top: 30px;
+        font-size: 66px;
+        line-height: 1.14;
+        font-weight: 900;
+        letter-spacing: -0.045em;
+      }
+      h1 em {
+        font-style: normal;
+        background: linear-gradient(90deg, #6ef3ff, #a9b7ff 55%, #d8a8ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .sub {
+        margin-top: 20px;
+        font-size: 21px;
+        line-height: 1.55;
+        color: #9ba3bd;
+        font-weight: 400;
+      }
+      .domain {
+        margin-top: 34px;
+        font-size: 20px;
+        font-weight: 900;
+        color: #6ef3ff;
+      }
+      .card {
+        position: relative;
+        width: 380px;
+        border-radius: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: linear-gradient(165deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+        padding: 26px;
+        backdrop-filter: blur(10px);
+      }
+      .card .tag {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: rgba(155, 163, 189, 0.7);
+      }
+      .emoji {
+        margin-top: 22px;
+        font-size: 48px;
+      }
+      .ptitle {
+        margin-top: 6px;
+        font-size: 32px;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+      }
+      .pline {
+        margin-top: 6px;
+        font-size: 13px;
+        color: #9ba3bd;
+      }
+      .box {
+        margin-top: 20px;
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        background: rgba(6, 7, 14, 0.45);
+        padding: 18px;
+      }
+      .box .lbl {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #6b7390;
+      }
+      .amount {
+        margin-top: 4px;
+        font-size: 40px;
+        font-weight: 900;
+        letter-spacing: -0.04em;
+      }
+      .metrics {
+        margin-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 12px;
+      }
+      .metrics div p {
+        font-size: 10px;
+        font-weight: 700;
+        color: #6b7390;
+      }
+      .metrics div strong {
+        display: block;
+        margin-top: 2px;
+        font-size: 15px;
+        font-weight: 900;
+      }
+      .teaser {
+        margin-top: 12px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 12px;
+        border: 1px solid rgba(157, 139, 255, 0.25);
+        background: rgba(157, 139, 255, 0.1);
+        padding: 11px 14px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: rgba(243, 245, 255, 0.8);
+      }
+      .teaser b {
+        color: #f3f5ff;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid"></div>
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+
+    <div class="left">
+      <div class="brand"><span class="logo">🔮</span> 2030 미래의 나</div>
+      <h1>4년 뒤의 나를<br /><em>30초</em> 만에 만나봐</h1>
+      <p class="sub">
+        순자산·연봉·AI 직무 변화까지.<br />
+        미래의 나와 1:1로 물어보는 무료 시뮬레이터.
+      </p>
+      <p class="domain">future.trendtopichub.com</p>
+    </div>
+
+    <div class="card">
+      <p class="tag">SIGNAL · 2030</p>
+      <p class="emoji">📈</p>
+      <p class="ptitle">성장 엔진</p>
+      <p class="pline">“배우는 속도가 제일 좋은 재테크였어”</p>
+      <div class="box">
+        <p class="lbl">2030 순자산</p>
+        <p class="amount">1억 1,600만</p>
+        <div class="metrics">
+          <div><p>연봉</p><strong>5,600만</strong></div>
+          <div><p>월 저축</p><strong>115만</strong></div>
+          <div><p>AI 증강</p><strong>17%</strong></div>
+        </div>
+      </div>
+      <div class="teaser"><span>2035 AI 레버리지 격차</span><b>+5,920만</b></div>
+    </div>
+  </body>
+</html>

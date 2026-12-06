@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* ── Pretendard (self-hosted subset: 400 / 700 / 900) ───────────────────── */
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/Pretendard-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/Pretendard-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Pretendard";
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+  src: url("/fonts/Pretendard-Black.woff2") format("woff2");
+}
+
+@theme {
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "SFMono-Regular", ui-monospace, "D2Coding", "Menlo", monospace;
+
+  --color-void: #06070e;
+  --color-deep: #0a0c17;
+  --color-panel: #11131f;
+  --color-panel-2: #171a29;
+  --color-cream: #f3f5ff;
+  --color-mist: #9ba3bd;
+  --color-dim: #6b7390;
+  --color-cyan: #6ef3ff;
+  --color-violet: #9d8bff;
+  --color-rose: #ff7ac8;
+  --color-amber: #ffc46b;
+  --color-mint: #6ff0b0;
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 4.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scan {
+  0% {
+    transform: translateY(-110%);
+  }
+  100% {
+    transform: translateY(520%);
+  }
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-void text-cream font-sans antialiased;
+    background-image:
+      radial-gradient(ellipse 70% 45% at 50% -8%, rgba(110, 243, 255, 0.14), transparent 68%),
+      radial-gradient(ellipse 55% 38% at 88% 4%, rgba(157, 139, 255, 0.16), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 8% 22%, rgba(255, 122, 200, 0.08), transparent 72%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100dvh;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(1px 1px at 12% 18%, rgba(255, 255, 255, 0.55), transparent 100%),
+      radial-gradient(1px 1px at 74% 8%, rgba(255, 255, 255, 0.4), transparent 100%),
+      radial-gradient(1.4px 1.4px at 41% 32%, rgba(110, 243, 255, 0.5), transparent 100%),
+      radial-gradient(1px 1px at 88% 42%, rgba(255, 255, 255, 0.3), transparent 100%),
+      radial-gradient(1px 1px at 22% 62%, rgba(255, 255, 255, 0.25), transparent 100%),
+      radial-gradient(1.2px 1.2px at 63% 78%, rgba(157, 139, 255, 0.4), transparent 100%),
+      radial-gradient(1px 1px at 92% 88%, rgba(255, 255, 255, 0.3), transparent 100%),
+      radial-gradient(1px 1px at 6% 92%, rgba(255, 255, 255, 0.22), transparent 100%);
+    opacity: 0.8;
+  }
+
+  ::selection {
+    background: var(--color-cyan);
+    color: var(--color-void);
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
+
+  .glass {
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    background:
+      linear-gradient(160deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.018));
+    backdrop-filter: blur(14px);
+  }
+
+  .hairline {
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .aurora-line {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(110, 243, 255, 0.7),
+      rgba(157, 139, 255, 0.7),
+      rgba(255, 122, 200, 0.6),
+      transparent
+    );
+  }
+
+  .rise {
+    animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-2xl px-6 py-4 text-[15px] font-black text-void transition active:scale-[0.985];
+    background: linear-gradient(100deg, #6ef3ff 0%, #a9b7ff 52%, #d8a8ff 100%);
+    box-shadow:
+      0 10px 34px -10px rgba(110, 243, 255, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl border border-white/12 bg-white/[0.035] px-5 py-3.5 text-[13.5px] font-bold text-cream/85 transition hover:border-white/25 hover:bg-white/[0.06] active:scale-[0.985];
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11.5px] font-bold text-cream/70 transition hover:border-cyan/40 hover:text-cream;
+  }
+
+  .label-xs {
+    @apply text-[10.5px] font-bold uppercase tracking-[0.18em] text-mist/60;
+  }
+
+  .opt {
+    @apply flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3.5 text-left transition active:scale-[0.99];
+  }
+
+  .opt-on {
+    border-color: rgba(110, 243, 255, 0.55);
+    background: linear-gradient(120deg, rgba(110, 243, 255, 0.14), rgba(157, 139, 255, 0.12));
+    box-shadow: 0 0 0 1px rgba(110, 243, 255, 0.2), 0 8px 30px -14px rgba(110, 243, 255, 0.5);
+  }
+
+  .scanline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 34%;
+    background: linear-gradient(180deg, transparent, rgba(110, 243, 255, 0.14), transparent);
+    animation: scan 2.6s linear infinite;
+  }
+
+  .grid-floor {
+    background-image:
+      linear-gradient(rgba(110, 243, 255, 0.14) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(110, 243, 255, 0.14) 1px, transparent 1px);
+    background-size: 46px 46px;
+    mask-image: linear-gradient(to top, black, transparent 78%);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* Print-only helpers for the FAQ / legal pages */
+@media print {
+  body {
+    background: #fff;
+    color: #111;
+  }
+}
