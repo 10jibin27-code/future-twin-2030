@@ -165,8 +165,10 @@ export default function Start() {
   const initial = hasInputParams(params.toString())
     ? inputsFromSearch(params.toString())
     : { ...DEFAULT_INPUTS }
+  const prefilled = hasInputParams(params.toString())
   const [stepIndex, setStepIndex] = useState(0)
   const [draft, setDraft] = useState<Inputs>(initial)
+  const [touched, setTouched] = useState<Record<string, boolean>>({})
   const [running, setRunning] = useState(false)
   const [runLine, setRunLine] = useState(0)
   const timer = useRef<number | null>(null)
@@ -184,11 +186,12 @@ export default function Start() {
   }, [running])
 
   const step = STEPS[stepIndex]
-  const selected = currentChoice(step, draft)
+  const selected = prefilled || touched[step.id] ? currentChoice(step, draft) : null
 
   const pick = (choice: Choice) => {
     const next = choice.onPick(draft)
     setDraft(next)
+    setTouched((map) => ({ ...map, [step.id]: true }))
     if (stepIndex < STEPS.length - 1) {
       if (timer.current) window.clearTimeout(timer.current)
       timer.current = window.setTimeout(() => {
