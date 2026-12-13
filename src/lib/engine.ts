@@ -20,6 +20,31 @@ import type {
 
 export type LeverKind = 'save' | 'ai' | 'side' | 'invest' | 'fixed'
 
+/**
+ * AI 레버리지 배수 — 지금 AI를 많이 쓸수록 같은 활용을 더 큰 산출로 굴린다.
+ * 1 + AI_LEVERAGE * 활용도 이므로, 활용도 100%면 AI 효과가 1.85배가 된다.
+ * (이 값이 없으면 활용도를 올릴수록 A와 B의 차이가 줄어드는 역전이 생긴다.)
+ */
+export const AI_LEVERAGE = 1.6
+/** B 시나리오가 매년 올리는 증강 실행력 */
+export const AI_AUGMENT_PACE = 0.1
+/** 지금 AI를 쓰는 만큼 실행력(증강계수)도 함께 올라가는 폭 */
+export const AI_AUGMENT_PER_UTIL = 0.4
+/** B 시나리오가 매년 올리는 AI 활용도 */
+export const AI_UTIL_PACE = 0.25
+
+/** 한 해의 AI 연봉 효과(%p). 활용도·증강실행력·확산·레버리지를 한 곳에서 계산한다. */
+export function aiEffectOf(
+  job: { exposure: number; displace: number },
+  augment: number,
+  u: number,
+  diffusion: number,
+  leverage = 1,
+): number {
+  const productive = Math.min(1, augment) * clamp(u, 0, 1)
+  return job.exposure * (productive * 0.03 - (1 - productive) * job.displace * 0.04) * diffusion * leverage
+}
+
 export interface RunOptions {
   lever?: LeverKind
   /** 레버를 적용하기 시작하는 연차 (1 = 2027) */
@@ -60,6 +85,8 @@ interface YearParams {
   returnAdj: number
   marginalSave: number
   shock: boolean
+  /** 지금 활용도를 지렛대로 삼는 AI 생산성 배수 (A·C는 1) */
+  leverage: number
 }
 
 function scenarioParams(
@@ -71,14 +98,15 @@ function scenarioParams(
   const job = JOBS[input.job]
   if (id === 'B') {
     return {
-      u: Math.min(1, u0 + 0.25 * t),
-      augment: Math.min(1, job.augment + 0.1),
+      u: Math.min(1, u0 + AI_UTIL_PACE * t),
+      augment: Math.min(1, job.augment + AI_AUGMENT_PACE + AI_AUGMENT_PER_UTIL * u0),
       displace: job.displace,
       diffusion: Math.min(1, diffusionAt(t)),
       inflation: INFLATION[t - 1],
       returnAdj: 0,
       marginalSave: VALUES[input.value].m + 0.1,
       shock: false,
+      leverage: 1 + AI_LEVERAGE * u0,
     }
   }
   if (id === 'C') {
@@ -91,6 +119,7 @@ function scenarioParams(
       returnAdj: -0.02,
       marginalSave: VALUES[input.value].m,
       shock: t === 3,
+      leverage: 1,
     }
   }
   return {
@@ -102,6 +131,7 @@ function scenarioParams(
     returnAdj: 0,
     marginalSave: VALUES[input.value].m,
     shock: false,
+    leverage: 1,
   }
 }
 
@@ -114,11 +144,11 @@ function sideIncomeFor(
   const val = VALUES[input.value]
   if (id === 'C') return input.sideIncome * 0.8 * price
   if (id === 'A') return input.sideIncome * price
-  if (input.side <= 0.2) {
-    if (t < 2) return input.sideIncome * price
-    return Math.min(400, 20 * 1.4 ** (t - 2) * val.side)
-  }
-  return Math.min(400, input.sideIncome * 1.35 ** t * val.side)
+  // B는 지금 부업 수입(없으면 시작 가정 20만 원)에서 AI로 굴려 키운다.
+  // 예전에는 부업이 없으면 입력과 무관한 고정 곡선을 썼는데, 그러면
+  // 입력을 어떻게 바꿔도 B 금액이 움직이지 않았다.
+  const base = Math.max(input.sideIncome, 20)
+  return Math.min(400, base * 1.35 ** (t - 1) * val.side)
 }
 
 /** 한 시나리오를 2026→2035로 굴린다. */
@@ -161,13 +191,15 @@ export function runScenario(
 
     const u0 = lever === 'ai' ? Math.min(1, input.ai + 0.25) : input.ai
     const p = scenarioParams(id, t, input, u0)
+    // "AI를 한 단계 더" 레버는 B처럼 지금 활용을 지렛대로 굴린다(레버 전용 증강).
+    if (lever === 'ai') {
+      p.leverage = 1 + AI_LEVERAGE * input.ai
+      p.augment = Math.min(1, p.augment + AI_AUGMENT_PER_UTIL * 0.25)
+    }
     price *= 1 + p.inflation
     const age = input.age + t
 
-    const aiEffect =
-      job.exposure *
-      (p.augment * p.u * 0.03 - (1 - p.augment * p.u) * p.displace * 0.04) *
-      p.diffusion
+    const aiEffect = aiEffectOf(job, p.augment, p.u, p.diffusion, p.leverage)
 
     const growth =
       WAGE_BASE + careerPremium(age) + job.wageAdj + val.wage + aiEffect
@@ -179,7 +211,7 @@ export function runScenario(
     side = sideIncomeFor(id, t, input, price)
 
     if (lever === 'side') {
-      const started = 30 * 1.2 ** (t - 1)
+      const started = Math.max(input.sideIncome, 30) * 1.2 ** (t - 1)
       side = Math.max(side, Math.min(400, started))
     }
 
@@ -195,7 +227,12 @@ export function runScenario(
     const extraIncome =
       Math.max(0, net - input.net * price) +
       Math.max(0, side - input.sideIncome * price)
-    const save = Math.min((net + side) * 0.9, baseSave + p.marginalSave * extraIncome)
+    // 계획한 소득에 못 미치면 그만큼 저축도 줄어든다(저축 여력은 소득을 넘을 수 없다).
+    // 예전에는 소득이 줄어도 저축이 그대로라, C(리스크) 금액이 입력과 무관하게 고정돼 보였다.
+    const planIncome = input.net * price + input.sideIncome * price
+    const realized = net + side
+    const shortfall = realized < planIncome ? clamp(realized / Math.max(1, planIncome), 0.5, 1) : 1
+    const save = Math.min((net + side) * 0.9, (baseSave + p.marginalSave * extraIncome) * shortfall)
 
     const returnAdd = lever === 'invest' ? 0.01 : 0
     const rate =

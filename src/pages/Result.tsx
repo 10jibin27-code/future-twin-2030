@@ -113,6 +113,7 @@ export default function Result() {
             <div className="mt-4 flex flex-wrap gap-1.5">
               <Pill>{job.emoji} {job.label}</Pill>
               <Pill>{value.emoji} {value.label} 우선</Pill>
+              <Pill>계산 기준 {inputs.age}세</Pill>
               <Pill>저축률 {pct(sim.saveRate)}</Pill>
               <Pill tone={sim.ai.label === '안전' ? 'cyan' : sim.ai.label === '재편' ? 'violet' : 'amber'}>
                 직무 {sim.ai.label}
@@ -246,14 +247,18 @@ export default function Result() {
               label="업무 대체율 — AI가 대신하는 몫"
               value={displacement}
               color="#ffc46b"
-              caption={`${horizon}년 · ${sim.ai.label === '전환 필요' ? '지금 쓰는 쪽으로 옮겨야 해요' : '사람이 판단·조율하는 일은 남아요'}`}
+              caption={`${horizon}년 내 업무 · ${sim.ai.label === '전환 필요' ? '지금 쓰는 쪽으로 옮겨야 해요' : '사람이 판단·조율하는 일은 남아요'}`}
             />
             <Bar
               label="업무 증강률 — AI로 빨라지는 몫"
               value={augmentation}
               color="#6ef3ff"
-              caption={`${horizon}년 · AI 활용도 ${pct(inputs.ai)} 기준`}
+              caption={`${horizon}년 내 업무 · AI 활용도 ${pct(inputs.ai)} 기준`}
             />
+            <p className="text-[10px] leading-relaxed text-cream/30">
+              계산식: 대체율 = 직군 노출도 × 대체계수 × (1 − 증강계수 × 활용도) × 확산. 같은 직군이라도
+              활용도가 높을수록 대체율이 낮아져요. 확산은 2030년 0.70, 2035년 1.00으로 적용합니다.
+            </p>
           </div>
 
           <div className="mt-5 flex items-center justify-between rounded-2xl border border-white/[0.08] bg-white/[0.025] px-4 py-3">
@@ -317,7 +322,8 @@ export default function Result() {
           </div>
 
           <p className="mt-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-3 py-2.5 text-[10.5px] leading-relaxed text-cream/35">
-            직군 노출도 {pct(job.exposure)} · 2035 대체율 {pct(job.displace)} · 증강계수 {job.augment.toFixed(2)}
+            직군 노출도 {pct(job.exposure)} · 직군 기본 대체계수 {pct(job.displace)}(증강 미적용 · 2035 기준) ·
+            내 2035 대체율 {pct(sim.ai.displacement2035)} · 증강계수 {job.augment.toFixed(2)}
           </p>
         </div>
       </section>
@@ -337,7 +343,7 @@ export default function Result() {
               {signedMan(sim.leverageGap2035)}
             </p>
             <p className="mt-1 text-[10.5px] text-cream/40">
-              가속 vs 현재 유지 · 2035 순자산 차이
+              가속 vs 현재 유지 · 2035 순자산 차이 · 지금 AI 활용도 {pct(inputs.ai)} 기준
             </p>
           </div>
           <div className="rounded-2xl border border-white/10 bg-void/40 px-4 py-3.5">
@@ -414,6 +420,9 @@ export default function Result() {
             <button type="button" onClick={handleCopy} className="btn-ghost w-full">
               결과 링크 복사
             </button>
+            <p className="text-[10px] leading-relaxed text-cream/35">
+              링크 주소에는 나이·직군·연봉·저축·순자산 구간이 담겨요. 이름·연락처는 담기지 않아요.
+            </p>
             <p className="text-[10.5px] leading-relaxed text-cream/30">
               받은 사람은 링크에서 바로 자기 2030 칭호를 확인할 수 있어요.
             </p>

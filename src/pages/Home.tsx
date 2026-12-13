@@ -29,7 +29,7 @@ const SAMPLE_PERSONAS = [
 const FAQ = [
   {
     q: '입력한 정보가 저장되나요?',
-    a: '아니요. 모든 계산은 지금 쓰는 브라우저 안에서만 이뤄지고 서버로 보내지 않아요. 공유 링크에는 선택한 구간 값만 담기고, 이름·연락처 같은 개인정보는 받지 않아요.',
+    a: '아니요. 모든 계산은 지금 쓰는 브라우저 안에서만 이뤄지고 서버로 보내지 않아요. 공유 링크에는 나이·직군·연봉·순자산 구간 같은 선택 값만 담기고, 이름·연락처 같은 개인정보는 받지 않아요.',
   },
   {
     q: '숫자가 진짜 미래 예측인가요?',
@@ -79,8 +79,8 @@ function PreviewCard() {
 
           <div className="mt-4 grid grid-cols-3 gap-2 border-t border-white/[0.07] pt-3.5">
             {[
-              ['연봉', '5,600만'],
-              ['월 저축', '115만'],
+              ['연봉', '5,640만'],
+              ['월 저축', '120만'],
               ['AI 증강', '17%'],
             ].map(([label, value]) => (
               <div key={label}>
@@ -93,7 +93,7 @@ function PreviewCard() {
 
         <div className="mt-3 flex items-center justify-between rounded-xl border border-violet/20 bg-violet/[0.08] px-3.5 py-2.5">
           <span className="text-[10.5px] font-bold text-violet/90">2035 AI 레버리지 격차</span>
-          <span className="num text-[13px] font-black text-cream">+5,920만</span>
+          <span className="num text-[13px] font-black text-cream">+8,340만</span>
         </div>
       </div>
 

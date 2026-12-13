@@ -34,7 +34,7 @@ const STEPS: Step[] = [
     id: 'age',
     eyebrow: '01 / 나이',
     question: '지금 몇 살이야?',
-    hint: '나이에 따라 경력 프리미엄이 달라져요.',
+    hint: '나이 구간을 고르면 구간 대표 나이(예: 29~31세 → 30세)로 계산하고, 결과에 기준 나이를 표시해요.',
     choices: AGE_OPTIONS.map((option) => ({
       key: String(option.value),
       label: option.label,
