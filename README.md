@@ -79,7 +79,7 @@ scripts/
 2. Vercel 프로젝트 연결 (Framework: Vite, Output: dist, `vercel.json` 포함)
 3. 가비아 DNS에 `future` CNAME → `cname.vercel-dns.com`
 4. 배포 후 Google Search Console·네이버 서치어드바이저에 사이트맵 제출
-5. AdSense 슬롯 ID `1577792542` 연결 확인
+5. AdSense 슬롯 ID `9236817334`(`future-feed`) 연결 확인
 
 예상 비용: 0원 (Vercel 무료 플랜 + 기존 trendtopichub.com 서브도메인)
 

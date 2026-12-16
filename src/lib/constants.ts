@@ -5,7 +5,7 @@ export const SITE_NAME = '2030 미래의 나'
 export const SITE_TAGLINE = '4년 뒤 내 순자산·직무·하루를 미리 만나보는 시뮬레이터'
 export const CONTACT_EMAIL = '10jibin27@gmail.com'
 export const BASE_YEAR = 2026
-export const ADSENSE_SLOT = '1577792542'
+export const ADSENSE_SLOT = '9236817334'
 
 /** 2027~2035 물가상승률. 2027·2028은 한국은행 전망, 이후는 물가안정목표 2%. */
 export const INFLATION = [0.024, 0.021, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02]
