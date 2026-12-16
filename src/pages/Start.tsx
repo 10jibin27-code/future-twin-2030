@@ -320,15 +320,20 @@ export default function Start() {
         </div>
 
         {stepIndex === STEPS.length - 1 ? (
+          <>
+            <p className="mt-6 text-center text-[12px] text-mist">
+              마지막 질문이에요. 위에서 하나 고른 뒤 아래 버튼을 누르면 결과가 나와요
+            </p>
           <button
             type="button"
             onClick={finish}
             disabled={!selected}
-            className="btn-primary mt-7 w-full disabled:opacity-40"
+            className="btn-primary mt-3 w-full disabled:opacity-40"
           >
             미래의 나 만나기
             <span aria-hidden="true">→</span>
           </button>
+          </>
         ) : (
           <p className="mt-7 text-center text-[11px] text-dim">
             고르면 다음 질문으로 넘어가요
